@@ -22,17 +22,18 @@ class SessionController extends Controller
         $data = $request->validated();
 
         $this->userService->createUser($data);
+        $token = $this->sessionService->login($data);
 
-        return response()->json(["message" => "User successfully registered!"]);
+        return response()->json(["message" => "User successfully registered!", "token" => $token]);
     }
 
     public function SignIn(SignInRequest $request): JsonResponse
     {
         $data = $request->validated();
 
-        $this->sessionService->login($data);
+        $token = $this->sessionService->login($data);
 
-        return response()->json(["message" => "User successfully logged in!"]);
+        return response()->json(["message" => "User successfully logged in!", "token" => $token]);
     }
 
     public function SignOut(Request $request): JsonResponse
