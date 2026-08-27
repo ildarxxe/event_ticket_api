@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\api\v1;
 
+use app\Contracts\Services\SessionServiceInterface;
+use App\Contracts\Services\UserServiceInterface;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\SignInRequest;
 use App\Http\Requests\SignUpRequest;
@@ -10,11 +12,16 @@ use Illuminate\Http\Request;
 
 class SessionController extends Controller
 {
+    public function __construct(
+        protected SessionServiceInterface $sessionService,
+        protected UserServiceInterface $userService
+    ){}
+
     public function SignUp(SignUpRequest $request): JsonResponse
     {
         $data = $request->validated();
 
-        // UserService CreateUser
+        $this->userService->createUser($data);
 
         return response()->json(["message" => "User successfully registered!"]);
     }
@@ -23,10 +30,15 @@ class SessionController extends Controller
     {
         $data = $request->validated();
 
-        // SessionService Login
+        $this->sessionService->login($data);
 
         return response()->json(["message" => "User successfully logged in!"]);
     }
 
-    public function SignOut(Request $request) {}
+    public function SignOut(Request $request): JsonResponse
+    {
+        $this->sessionService->logout($request->user());
+
+        return response()->json(["message" => "User successfully logged out!"]);
+    }
 }
