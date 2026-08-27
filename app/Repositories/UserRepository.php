@@ -10,7 +10,7 @@ class UserRepository implements UserRepositoryInterface {
         User::query()->create($userdata);
     }
 
-    public function getUserByName(string $name): User {
+    public function getUserByName(string $name): ?User {
         return User::query()->where('name', $name)->first();
     }
 }

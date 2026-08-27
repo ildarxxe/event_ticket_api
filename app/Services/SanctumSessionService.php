@@ -5,7 +5,7 @@ namespace App\Services;
 use App\Contracts\Repositories\UserRepositoryInterface;
 use app\Contracts\Services\SessionServiceInterface;
 use App\Models\User;
-use Illuminate\Support\Facades\Auth;
+use App\Support\AppErrors;
 use Illuminate\Support\Facades\Hash;
 
 class SanctumSessionService implements SessionServiceInterface {
@@ -17,8 +17,8 @@ class SanctumSessionService implements SessionServiceInterface {
     public function login($userdata): string
     {
         $user = $this->userRepository->getUserByName($userdata['name']);
-        if (!$user->exists || !Hash::check($userdata['password'], $user['password'])) {
-            //
+        if (!$user || !Hash::check($userdata['password'], $user['password'])) {
+            throw AppErrors::invalidCredentials();
         }
         return $user->createToken('auth_token')->plainTextToken;
     }
