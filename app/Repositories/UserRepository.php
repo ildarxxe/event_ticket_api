@@ -13,4 +13,9 @@ class UserRepository implements UserRepositoryInterface {
     public function getUserByName(string $name): ?User {
         return User::query()->where('name', $name)->first();
     }
+
+    public function getUserByID(int $id): ?User
+    {
+        return User::query()->where('id', $id)->firstOrFail();
+    }
 }

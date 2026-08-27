@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Contracts\Repositories\UserRepositoryInterface;
 use App\Contracts\Services\UserServiceInterface;
+use App\Models\User;
 
 class UserService implements UserServiceInterface {
 
@@ -14,5 +15,10 @@ class UserService implements UserServiceInterface {
     public function createUser($userdata)
     {
         $this->userRepository->createUser($userdata);
+    }
+
+    public function getUserData($user_id): User
+    {
+        return $this->userRepository->getUserById($user_id);
     }
 }
