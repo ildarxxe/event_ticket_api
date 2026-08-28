@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\api\v1\ProfileController;
 use App\Http\Controllers\api\v1\SessionController;
+use App\Http\Controllers\EventController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix("v1")->group(function () {
@@ -12,7 +13,14 @@ Route::prefix("v1")->group(function () {
         Route::post("/sign-out", [SessionController::class, "SignOut"])->middleware('auth:sanctum');
     });
 
-    Route::middleware('auth:api')->group(function () {
+    Route::middleware('auth:sanctum')->group(function () {
         Route::get("/profile", [ProfileController::class, "GetProfile"]);
+
+        Route::prefix("events")->group(function () {
+            Route::post("/", [EventController::class, "CreateEvent"]);
+            Route::patch("/{event}/status", [EventController::class, "ChangeStatus"]);
+            Route::get("/{event}", [EventController::class, "GetEvent"]);
+            Route::put("/{event}", [EventController::class, "UpdateEvent"]);
+        });
     });
 });
