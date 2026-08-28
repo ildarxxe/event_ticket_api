@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class UserRole extends Model
 {
     protected $fillable = ['name'];
+    public $timestamps = false;
 
     protected function casts(): array
     {

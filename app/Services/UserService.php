@@ -14,6 +14,7 @@ class UserService implements UserServiceInterface {
 
     public function createUser($userdata)
     {
+        $userdata['role_id'] = $userdata['role'];
         $this->userRepository->createUser($userdata);
     }
 

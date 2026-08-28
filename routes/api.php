@@ -9,10 +9,10 @@ Route::prefix("v1")->group(function () {
         Route::post("/sign-in", [SessionController::class, "SignIn"]);
         Route::post("/sign-up", [SessionController::class, "SignUp"]);
 
-        Route::post("/logout", [SessionController::class, "SignOut"])->middleware('auth:api');
+        Route::post("/sign-out", [SessionController::class, "SignOut"])->middleware('auth:sanctum');
     });
 
     Route::middleware('auth:api')->group(function () {
-        Route::get("/profile", [ProfileController::class, "getProfile"]);
+        Route::get("/profile", [ProfileController::class, "GetProfile"]);
     });
 });

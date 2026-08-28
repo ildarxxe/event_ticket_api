@@ -12,7 +12,7 @@ class ProfileController extends Controller
         protected UserService $userService
     ){}
 
-    public function getProfile()
+    public function GetProfile()
     {
         $profile = $this->userService->getUserData(auth()->id);
         $dto = UserProfileDTO::fromModel($profile);

@@ -15,6 +15,7 @@ class ErrorHandler {
     public function define(Throwable $e): AppException
     {
         return match (true) {
+            $e instanceof AppException => $e,
 
             $e instanceof ModelNotFoundException =>
             new AppException(
@@ -37,6 +38,7 @@ class ErrorHandler {
                 message: 'Validation failed',
                 errorCode: 'VALIDATION_ERROR',
                 status: 422,
+                data: $e->errors(),
                 previous: $e,
             ),
 
@@ -69,6 +71,7 @@ class ErrorHandler {
                 message: 'Internal server error',
                 errorCode: 'INTERNAL_ERROR',
                 status: 500,
+                data: ["exception" => $e->getMessage()],
                 previous: $e,
             ),
         };

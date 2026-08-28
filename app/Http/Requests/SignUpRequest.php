@@ -24,6 +24,7 @@ class SignUpRequest extends FormRequest
     {
         return [
             "name" => "required|string|min:3|max:255",
+            "role" => "required|integer|exists:user_roles,id",
             "password" => "required|string|min:8",
             "password_confirmation" => "required|string|min:8|same:password",
         ];
