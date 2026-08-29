@@ -9,6 +9,7 @@ use App\Http\Requests\UpdateEventRequest;
 use App\Models\Event;
 use App\Support\EventStatus;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Redis;
 
 class EventController extends Controller
 {
@@ -27,19 +28,7 @@ class EventController extends Controller
     public function ChangeStatus(ChangeEventStatusRequest $request, Event $event): JsonResponse
     {
         $data = $request->validated();
-        switch ($data['status']) {
-            case EventStatus::DRAFT->value:
-                $this->eventService->draftEvent($event->id);
-                break;
-            case EventStatus::PUBLISHED->value:
-                $this->eventService->publishEvent($event->id);
-                break;
-            case EventStatus::CANCELLED->value:
-                $this->eventService->cancelEvent($event->id);
-                break;
-            default:
-                break;
-        }
+        $this->eventService->changeStatus($event, EventStatus::from($data['status']));
 
         return response()->json(["message" => "Event status changed"]);
     }
@@ -53,5 +42,9 @@ class EventController extends Controller
 
     public function GetEvent(Event $event): JsonResponse {
         return response()->json($event);
+    }
+
+    public function GetActiveEvents(): JsonResponse {
+        return response()->json(Redis::hGetAll("active_events"));
     }
 }

@@ -19,6 +19,7 @@ Route::prefix("v1")->group(function () {
         Route::prefix("events")->group(function () {
             Route::post("/", [EventController::class, "CreateEvent"]);
             Route::patch("/{event}/status", [EventController::class, "ChangeStatus"]);
+            Route::get("/", [EventController::class, "GetActiveEvents"]);
             Route::get("/{event}", [EventController::class, "GetEvent"]);
             Route::put("/{event}", [EventController::class, "UpdateEvent"]);
         });
