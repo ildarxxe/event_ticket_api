@@ -10,4 +10,5 @@ interface EventServiceInterface {
     public function updateEvent(int $id, array $data);
     public function changeStatus(Event $event, EventStatus $status);
     public function getEvent(int $id): ?Event;
+    public function getEventForUpdate(int $id): ?Event;
 }

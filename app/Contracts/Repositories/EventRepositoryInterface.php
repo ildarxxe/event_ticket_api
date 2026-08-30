@@ -11,4 +11,5 @@ interface EventRepositoryInterface {
     public function getEvent(int $id): ?Event;
     public function publishEvent(int $id);
     public function draftEvent(int $id);
+    public function getEventForUpdate(int $id): ?Event;
 }

@@ -34,4 +34,9 @@ class TicketRepository implements TicketRepositoryInterface {
             "status" => TicketStatus::REFUNDED
         ]);
     }
+
+    public function countTicketsForEvent(int $event_id): int
+    {
+        return Ticket::query()->where('event_id', $event_id)->whereNot('status', TicketStatus::REFUNDED->value)->count();
+    }
 }

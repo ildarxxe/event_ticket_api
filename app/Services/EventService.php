@@ -53,4 +53,9 @@ class EventService implements EventServiceInterface {
         }
         return $this->eventRepository->getEvent($id);
     }
+
+    public function getEventForUpdate(int $id): ?Event
+    {
+        return $this->eventRepository->getEventForUpdate($id);
+    }
 }

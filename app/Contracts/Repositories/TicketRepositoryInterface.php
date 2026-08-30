@@ -9,4 +9,5 @@ interface TicketRepositoryInterface {
     public function payTicket(int $user_id, int $event_id);
     public function refundTicket(int $user_id, int $event_id);
     public function getTicket(int $user_id, int $event_id): ?Ticket;
+    public function countTicketsForEvent(int $event_id): int;
 }

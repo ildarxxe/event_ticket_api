@@ -37,4 +37,9 @@ class EventRepository implements EventRepositoryInterface {
     {
         Event::query()->where('id', $id)->update(["status" => EventStatus::DRAFT]);
     }
+
+    public function getEventForUpdate(int $id): ?Event
+    {
+        return Event::query()->where("id", $id)->lockForUpdate()->firstOrFail();
+    }
 }
