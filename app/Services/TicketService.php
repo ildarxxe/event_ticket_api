@@ -6,8 +6,8 @@ use App\Contracts\Repositories\TicketRepositoryInterface;
 use App\Contracts\Services\EventServiceInterface;
 use App\Contracts\Services\TicketServiceInterface;
 use App\Exceptions\AppException;
+use App\Support\TicketStatus;
 use Illuminate\Support\Facades\DB;
-use TicketStatus;
 
 class TicketService implements TicketServiceInterface {
     public function __construct(
@@ -47,6 +47,7 @@ class TicketService implements TicketServiceInterface {
         $ticket = $this->ticketRepository->getTicket($user_id, $event_id);
         if ($ticket && $ticket->status === TicketStatus::RESERVED) {
             $this->ticketRepository->payTicket($user_id, $event_id);
+            return;
         }
         throw new AppException(
             message: "You already paid or refunded this ticket",

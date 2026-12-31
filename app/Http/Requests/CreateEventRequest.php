@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests;
 
-use App\Exceptions\AppException;
 use App\Support\RoleName;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
@@ -14,15 +13,7 @@ class CreateEventRequest extends FormRequest
      */
     public function authorize(): bool
     {
-//        if ($this->user()->role === RoleName::ORGANIZER) {
-//            return true;
-//        }
-//        throw new AppException(
-//            message: "You don't have permission to create events.",
-//            errorCode: "FORBIDDEN",
-//            status: 403,
-//        ); TODO return
-        return true;
+        return $this->user()->role->name === RoleName::ORGANIZER;
     }
 
     /**

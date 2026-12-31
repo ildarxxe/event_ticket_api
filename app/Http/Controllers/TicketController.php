@@ -14,17 +14,17 @@ class TicketController extends Controller
 
     public function ReserveTicket(Event $event): JsonResponse
     {
-        $this->ticketService->reserveTicket(auth()->id, $event->id);
+        $this->ticketService->reserveTicket(auth()->id(), $event->id);
         return response()->json(["message" => "Ticket successfully reserved!"]);
     }
 
     public function PayTicket(Event $event): JsonResponse {
-        $this->ticketService->payTicket(auth()->id, $event->id);
+        $this->ticketService->payTicket(auth()->id(), $event->id);
         return response()->json(["message" => "Ticket successfully paid!"]);
     }
 
     public function RefundTicket(Event $event): JsonResponse {
-        $this->ticketService->refundTicket(auth()->id, $event->id);
+        $this->ticketService->refundTicket(auth()->id(), $event->id);
         return response()->json(["message" => "Ticket successfully refunded!"]);
     }
 }

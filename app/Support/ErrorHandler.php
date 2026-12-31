@@ -62,7 +62,7 @@ class ErrorHandler {
             new AppException(
                 message: $e->getMessage() ?: 'HTTP error',
                 errorCode: 'HTTP_ERROR',
-                status: $e->getStatuserrorCode(),
+                status: $e->getStatusCode(),
                 previous: $e,
             ),
 

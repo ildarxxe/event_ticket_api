@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
+use App\Support\TicketStatus;
 use Illuminate\Database\Eloquent\Model;
-use TicketStatus;
 
 class Ticket extends Model
 {
