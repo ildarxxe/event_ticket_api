@@ -14,7 +14,7 @@ class ProfileController extends Controller
 
     public function GetProfile()
     {
-        $profile = $this->userService->getUserData(auth()->id);
+        $profile = $this->userService->getUserData(auth()->id());
         $dto = UserProfileDTO::fromModel($profile);
         return response()->json($dto);
     }
