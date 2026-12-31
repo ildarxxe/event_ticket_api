@@ -4,7 +4,7 @@ namespace App\Repositories;
 
 use App\Contracts\Repositories\TicketRepositoryInterface;
 use App\Models\Ticket;
-use TicketStatus;
+use App\Support\TicketStatus;
 
 class TicketRepository implements TicketRepositoryInterface {
 
