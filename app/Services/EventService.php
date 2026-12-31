@@ -27,16 +27,16 @@ class EventService implements EventServiceInterface {
     public function changeStatus(Event $event, EventStatus $status)
     {
         switch ($status) {
-            case EventStatus::DRAFT->value:
+            case EventStatus::DRAFT:
                 $this->eventRepository->draftEvent($event->id);
                 Redis::hDel("active_events", $event->id);
                 break;
-            case EventStatus::PUBLISHED->value:
+            case EventStatus::PUBLISHED:
                 $this->eventRepository->publishEvent($event->id);
                 $updatedEvent = $this->eventRepository->getEvent($event->id);
                 Redis::hSet("active_events", $event->id, $updatedEvent->toJson());
                 break;
-            case EventStatus::CANCELLED->value:
+            case EventStatus::CANCELLED:
                 $this->eventRepository->cancelEvent($event->id);
                 Redis::hDel("active_events", $event->id);
                 break;
